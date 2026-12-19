@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RADAR ML</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Franja fija: deja claro que es una versión de demostración -->
+  <div class="banner-demo" role="note">
+    <b>MODO DEMOSTRACIÓN</b> <span class="banner-largo">Los productos marcados como DEMO usan datos ficticios. No son datos reales de Mercado Libre ni de ningún mercado.</span><span class="banner-corto">Datos ficticios</span>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="marca">
+        <div class="marca-logo" aria-hidden="true"></div>
+        <div class="marca-texto"><b>RADAR ML</b><small>Oportunidades en Argentina</small></div>
+      </div>
+
+      <nav class="nav">
+        <div class="nav-grupo">General</div>
+        <a href="#/panel" data-nav="panel"><span class="ico">📊</span>Panel principal</a>
+        <a href="#/buscar" data-nav="buscar"><span class="ico">🔎</span>Buscador</a>
+        <a href="#/ranking" data-nav="ranking"><span class="ico">🏆</span>Ranking</a>
+
+        <div class="nav-grupo">Oportunidades</div>
+        <a href="#/sin-vendedores" data-nav="sin-vendedores"><span class="ico">🏝️</span>Sin vendedores en AR</a>
+        <a href="#/demanda" data-nav="demanda"><span class="ico">🔥</span>Alta demanda / baja comp.</a>
+        <a href="#/internacional/br" data-nav="internacional"><span class="ico">🌎</span>Tendencias internacionales</a>
+
+        <div class="nav-grupo">Mi investigación</div>
+        <a href="#/mis-productos" data-nav="mis-productos"><span class="ico">🗂️</span>Mis productos<span class="contador" id="cant-mios"></span></a>
+        <a href="#/agregar" data-nav="agregar"><span class="ico">➕</span>Agregar producto</a>
+      </nav>
+
+      <div class="sidebar-pie">
+        <b>Versión 1.0 · uso local</b><br>
+        Sin conexión a APIs ni servicios externos. Precios en pesos argentinos (ARS).<br>
+        Herramienta independiente, no afiliada a Mercado Libre.
+      </div>
+    </aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <button class="btn-menu" id="btn-menu" aria-label="Abrir menú">☰</button>
+        <div class="busqueda-rapida">
+          <input id="busqueda-rapida" type="search" placeholder="Búsqueda rápida… (Enter para buscar)">
+        </div>
+        <div class="topbar-der">
+          <span class="moneda">$ ARS · Pesos argentinos</span>
+          <a class="btn btn-primario" href="#/agregar">＋ Agregar producto</a>
+        </div>
+      </header>
+
+      <main id="contenido"></main>
+    </div>
+  </div>
+
+  <div id="velo"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- El orden importa: primero utilidades, después datos y vistas, al final la app -->
+  <script src="js/utilidades.js"></script>
+  <script src="js/puntaje.js"></script>
+  <script src="datos/productos-demo.js"></script>
+  <script src="js/vistas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
